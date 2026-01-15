@@ -24,10 +24,12 @@ public:
     virtual void InitADDR(PCSTR path, int port);
 
     char* RecFrom(const char* buf = "");
-    void SendTo(int cmd, const char* variable, sockaddr_in pAddr);
+    void SendTo(int cmd, void* variable, sockaddr_in pAddr);
 
     void CheckData(char data[1024+1]);
 
 private:
     void ExtractPosPlayer(char data[12]);
+
+    
 };

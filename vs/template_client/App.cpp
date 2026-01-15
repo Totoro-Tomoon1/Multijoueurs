@@ -39,7 +39,8 @@ void App::OnStart()
 	Socket* sock = new Socket;
 	sock->InitADDR("127.0.0.1", 1888);
 
-	sock->SendTo(Cmd::CONNECT, "coucou", sock->addr); //connect msg
+	//sock->SendTo(Cmd::CONNECT, "coucou", sock->addr); //connect msg
+	sock->SendTo(Cmd::POS_PLAYER, "coucou", sock->addr); //playerPOs test
 
 	HANDLE thread = CreateThread(NULL, NULL, GetMSG, sock, NULL, NULL);
 }

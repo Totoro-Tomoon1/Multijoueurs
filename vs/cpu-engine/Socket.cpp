@@ -54,8 +54,10 @@ char* Socket::RecFrom(const char* buf)
     }
 }
 
-void Socket::SendTo(int cmd, const char* variable, sockaddr_in pAddr)
+void Socket::SendTo(int cmd, void* variable, sockaddr_in pAddr)
 {
+    //convert void to byte    
+
     uint32_t magic = MAGIC_NUMBER;
     size_t var_len = strlen(variable);
     size_t buf_len = 4 + 1 + var_len;
@@ -120,4 +122,21 @@ void Socket::CheckData(char data[1024 + 1])
 
 void Socket::ExtractPosPlayer(char data[12])
 {
+    XMFLOAT3 extractedPos;
+
+    int offset = 0;
+
+    float ext_X, ext_Y, ext_Z;
+
+    memcpy(&ext_X, data, 4);
+    offset += 4;
+
+    memcpy(&ext_Y, data + offset, 4);
+    offset += 4;
+    
+    memcpy(&ext_Z, data + offset, 4);
+
+    extractedPos = { ext_X, ext_Y, ext_Z };
+
+
 }
