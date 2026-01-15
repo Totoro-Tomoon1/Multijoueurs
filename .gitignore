@@ -6,4 +6,5 @@ vs/cpu-engine/x64
 vs/demo/x64
 vs/template/x64
 vs/template_client/x64
+vs/template_offline/x64
 cpulib
