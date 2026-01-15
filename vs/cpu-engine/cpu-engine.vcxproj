@@ -92,6 +92,9 @@
     <ClInclude Include="cpu_manager.h" />
     <ClInclude Include="cpu_fsm.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="Serveur.h" />
+    <ClInclude Include="Socket.h" />
+    <ClInclude Include="SOCKETS.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="cpu_callback.cpp" />
@@ -111,6 +114,9 @@
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>
     </ClCompile>
+    <ClCompile Include="Serveur.cpp" />
+    <ClCompile Include="Socket.cpp" />
+    <ClCompile Include="SOCKETS.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\cpu-render\cpu-render.vcxproj">

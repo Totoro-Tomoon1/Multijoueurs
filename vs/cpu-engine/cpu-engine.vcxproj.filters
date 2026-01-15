@@ -18,6 +18,9 @@
     <Filter Include="collision">
       <UniqueIdentifier>{d6c69af2-95e3-46cf-ba3c-217c556c2354}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Perso">
+      <UniqueIdentifier>{5ce704e2-3b74-4104-9a3b-57ea1a300ae0}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="pch.h">
@@ -56,6 +59,15 @@
     <ClInclude Include="cpu_global.h">
       <Filter>main</Filter>
     </ClInclude>
+    <ClInclude Include="SOCKETS.h">
+      <Filter>Perso</Filter>
+    </ClInclude>
+    <ClInclude Include="Socket.h">
+      <Filter>Perso</Filter>
+    </ClInclude>
+    <ClInclude Include="Serveur.h">
+      <Filter>Perso</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="pch.cpp">
@@ -90,6 +102,15 @@
     </ClCompile>
     <ClCompile Include="cpu_global.cpp">
       <Filter>main</Filter>
+    </ClCompile>
+    <ClCompile Include="SOCKETS.cpp">
+      <Filter>Perso</Filter>
+    </ClCompile>
+    <ClCompile Include="Socket.cpp">
+      <Filter>Perso</Filter>
+    </ClCompile>
+    <ClCompile Include="Serveur.cpp">
+      <Filter>Perso</Filter>
     </ClCompile>
   </ItemGroup>
 </Project>
