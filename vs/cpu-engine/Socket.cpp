@@ -1,6 +1,8 @@
 #include "pch.h"
 #include "Socket.h"
 
+#define MAGIC_NUMBER 0xFF71FE3F
+
 Socket::Socket()
 {
     sock = socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
@@ -29,36 +31,93 @@ void Socket::InitADDR(PCSTR path, int port)
     addr.sin_port = htons(port);
 }
 
-void Socket::RecFrom(const char* buf, int size)
+char* Socket::RecFrom(const char* buf)
 {
     std::cout << "Start recv" << std::endl;
 
-    const int test = size + 1;
+    char data[1024 + 1];
 
-    char* data = (char*)malloc(test * sizeof(char));
-    if (data == NULL) return;
-
-    std::string response;
     int received = 0;
     sockaddr_in from;
     socklen_t fromlen = sizeof(from);
-    received = recvfrom(sock, data, size, 0, (sockaddr*)&from, &fromlen);
+    received = recvfrom(sock, data, 1024, 0, (sockaddr*)&from, &fromlen);
     if (received == SOCKET_ERROR) {
         std::cerr << "recv failed: " << WSAGetLastError() << std::endl;
     }
     else
     {
-        response.append(data, received);
+        CheckData(data);
 
-        std::cout << response << std::endl;
+        data[received] = 0;
+
+        std::cout << data << std::endl;
     }
-
-    free(data);
 }
 
-void Socket::SendTo(const char* buf, sockaddr_in pAddr)
+void Socket::SendTo(int cmd, const char* variable, sockaddr_in pAddr)
 {
+    uint32_t magic = MAGIC_NUMBER;
+    size_t var_len = strlen(variable);
+    size_t buf_len = 4 + 1 + var_len;
+
+    char* buf = new char[buf_len];
+
+    size_t offset = 0;
+
+    memcpy(buf + offset, &magic, 4);
+    offset += 4;
+
+    uint8_t cmd8 = (uint8_t)cmd;
+
+    memcpy(buf + offset, &cmd8, 1);
+    offset++;
+
+    memcpy(buf + offset, variable, var_len);
+
     int send = sendto(sock, buf, strlen(buf), 0, (sockaddr*)&pAddr, sizeof(pAddr));
     if (send == SOCKET_ERROR)
         std::cout << "Failed to sent" << std::endl;
+}
+
+void Socket::CheckData(char data[1024 + 1])
+{
+    int offset = 0;
+
+    //Check magic number
+    char magic_number[4];
+
+    memcpy(magic_number, data, 4);
+    offset += 4;
+
+    char test[4];
+    uint32_t magic = MAGIC_NUMBER;
+    memcpy(test, &magic, 4);
+
+    if (*magic_number != *test) return;
+
+    std::cout << "magic number correct" << std::endl;
+
+    //Check cmd
+    int cmd = 0;
+
+    memcpy(&cmd, data + offset, 1);
+    offset++;
+
+    switch (cmd)
+    {
+    case 1: //Connect
+    {
+        
+        break;
+    }
+    case 2:
+    {
+
+        break;
+    }
+    }
+}
+
+void Socket::ExtractPosPlayer(char data[12])
+{
 }

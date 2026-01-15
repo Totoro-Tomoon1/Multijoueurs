@@ -39,7 +39,7 @@ void App::OnStart()
 	Socket* sock = new Socket;
 	sock->InitADDR("127.0.0.1", 1888);
 
-	sock->SendTo("coucou", sock->addr);
+	sock->SendTo(Cmd::CONNECT, "coucou", sock->addr); //connect msg
 
 	HANDLE thread = CreateThread(NULL, NULL, GetMSG, sock, NULL, NULL);
 }

@@ -5,6 +5,12 @@
 #pragma comment(lib, "Ws2_32.lib")
 #include "Sockets.h"
 
+enum Cmd {
+    NONE,
+    CONNECT,
+    POS_PLAYER
+};
+
 class Socket
 {
 public:
@@ -17,6 +23,11 @@ public:
 
     virtual void InitADDR(PCSTR path, int port);
 
-    void RecFrom(const char* buf = "", int size = 4096 * 2);
-    void SendTo(const char* buf, sockaddr_in pAddr);
+    char* RecFrom(const char* buf = "");
+    void SendTo(int cmd, const char* variable, sockaddr_in pAddr);
+
+    void CheckData(char data[1024+1]);
+
+private:
+    void ExtractPosPlayer(char data[12]);
 };
