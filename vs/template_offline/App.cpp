@@ -53,19 +53,6 @@ void App::OnUpdate()
 													tank->GetTankEntity()->transform.pos.y + (tank->GetTankEntity()->transform.sca.y + 5.f), 
 													tank->GetTankEntity()->transform.pos.z/* - 5.f*/);
 	
-	// Camera
-	if (cpuInput.IsKey('H'))
-		cpuEngine.GetCamera()->transform.pos.x -= 5.f * dt;
-	if (cpuInput.IsKey('K'))
-		cpuEngine.GetCamera()->transform.pos.x += 5.f * dt;
-	if (cpuInput.IsKey('J'))
-		cpuEngine.GetCamera()->transform.pos.z -= 5.f * dt;
-	if (cpuInput.IsKey('U'))
-		cpuEngine.GetCamera()->transform.pos.z += 5.f * dt;
-	if (cpuInput.IsKey(VK_LSHIFT))
-		cpuEngine.GetCamera()->transform.pos.y -= 5.f * dt;
-	if (cpuInput.IsKey(VK_SPACE))
-		cpuEngine.GetCamera()->transform.pos.y += 5.f * dt;
 	//rotation
 	if (cpuInput.IsKey(VK_LEFT))
 		cpuEngine.GetCamera()->transform.AddYPR(-1.f * dt);
