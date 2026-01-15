@@ -39,7 +39,17 @@ void App::OnStart()
 	Socket* sock = new Socket;
 	sock->InitADDR("127.0.0.1", 1888);
 
-	sock->SendTo(Cmd::CONNECT, "coucou", sock->addr); //connect msg
+	int id = 0;
+
+	std::cout << "Select you id" << std::endl;
+	std::cin >> id;
+
+	uint8_t id8 = (uint8_t)id;
+	char cid;
+
+	memcpy(&cid, &id8, 1);
+
+	sock->SendTo(Cmd::CONNECT, &cid, sock->addr); //connect msg
 
 	HANDLE thread = CreateThread(NULL, NULL, GetMSG, sock, NULL, NULL);
 }
