@@ -1,4 +1,5 @@
 #pragma once
+#include "Tank.h"
 
 class App
 {
@@ -17,4 +18,14 @@ public:
 
 private:
 	inline static App* s_pApp = nullptr;
+
+	// Ressources
+	cpu_mesh m_mesh;
+	cpu_material m_material;
+
+
+	// 3D
+	Tank* tank;
+
+	cpu_entity* m_pBloc;
 };

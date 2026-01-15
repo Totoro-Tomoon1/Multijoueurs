@@ -159,6 +159,37 @@ void cpu_transform::AddYPR(float yaw, float pitch, float roll)
 	dir.z = rot._33;
 }
 
+void cpu_transform::AddXPR(float yaw, float pitch, float roll)
+{
+	XMVECTOR axisDir = XMLoadFloat3(&dir);
+	XMVECTOR axisRight = XMLoadFloat3(&right);
+	XMVECTOR axisUp = XMLoadFloat3(&up);
+
+	XMVECTOR qRot = XMLoadFloat4(&quat);
+	if (roll)
+		qRot = XMQuaternionMultiply(qRot, XMQuaternionRotationAxis(axisDir, roll));
+	if (pitch)
+		qRot = XMQuaternionMultiply(qRot, XMQuaternionRotationAxis(axisUp, pitch));
+	if (yaw)
+		qRot = XMQuaternionMultiply(qRot, XMQuaternionRotationAxis(axisRight, yaw));
+
+	qRot = XMQuaternionNormalize(qRot);
+	XMStoreFloat4(&quat, qRot);
+
+	XMMATRIX mRot = XMMatrixRotationQuaternion(qRot);
+	XMStoreFloat4x4(&rot, mRot);
+
+	right.x = rot._11;
+	right.y = rot._12;
+	right.z = rot._13;
+	up.x = rot._21;
+	up.y = rot._22;
+	up.z = rot._23;
+	dir.x = rot._31;
+	dir.y = rot._32;
+	dir.z = rot._33;
+}
+
 void cpu_transform::LookAt(float x, float y, float z)
 {
 	XMVECTOR vA = XMLoadFloat3(&pos);
