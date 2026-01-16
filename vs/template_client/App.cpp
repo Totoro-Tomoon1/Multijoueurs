@@ -1,5 +1,7 @@
 #include "pch.h"
 
+#define SERVEUR 0
+
 App::App()
 {
 	s_pApp = this;
@@ -38,6 +40,7 @@ void App::OnStart()
 
 	mSock = new Socket;
 	mSock->InitADDR("127.0.0.1", 1888);
+	mSock->CreateProfils(SERVEUR, mSock->addr);
 
 	int id = 0;
 
@@ -47,7 +50,7 @@ void App::OnStart()
 	Data data;
 	data.Init(Cmd::CONNECT, &id, TYPE_INT);
 
-	mSock->SendTo(data, mSock->addr); //connect msg
+	mSock->SendTo(1, data, SERVEUR); //connect msg
 
 	HANDLE thread = CreateThread(NULL, NULL, GetMSG, mSock, NULL, NULL);
 }

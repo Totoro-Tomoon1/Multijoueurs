@@ -38,6 +38,8 @@ void App::OnStart()
 	Serveur* sock = new Serveur;
 	sock->InitADDR("0.0.0.0", 1888);
 
+	sock->LinkCmdFunc(CONNECT, [this](const char* data) {this->Connect(data);});
+
 	HANDLE thread = CreateThread(NULL, NULL, GetMSG, sock, NULL, NULL);
 }
 
@@ -61,4 +63,8 @@ void App::MyPixelShader(cpu_ps_io& io)
 {
 	// YOUR CODE HERE
 	io.color = io.p.color;
+}
+
+void App::Connect(const char* data)
+{
 }

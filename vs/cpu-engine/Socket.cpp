@@ -53,11 +53,11 @@ char* Socket::RecFrom(const char* buf)
     }
 }
 
-void Socket::SendTo(Data data, sockaddr_in pAddr)
+void Socket::SendTo(int id, Data data, int to)
 {
-    //m_mMsg[pAddr].push_back(data.GetByte());
+    m_mMsg[to].push_back(data.GetByte());
 
-    uint32_t magic = MAGIC_NUMBER;
+    /*uint32_t magic = MAGIC_NUMBER;
     size_t var_len = data.GetSize();
     size_t buf_len = 4 + 1 + var_len;
 
@@ -68,13 +68,16 @@ void Socket::SendTo(Data data, sockaddr_in pAddr)
     memcpy(buf + offset, &magic, 4);
     offset += 4;
 
+    memcpy(buf + offset, &id, 1);
+    offset++;
+
     memcpy(buf + offset, data.GetByte(), var_len);
 
     int send = sendto(sock, buf, strlen(buf), 0, (sockaddr*)&pAddr, sizeof(pAddr));
     if (send == SOCKET_ERROR)
         std::cout << "Failed to sent" << std::endl;
 
-    delete[] buf;
+    delete[] buf;*/
 }
 
 void Socket::FinalSend()
@@ -99,9 +102,14 @@ void Socket::CheckData(sockaddr_in* from, char data[1024 + 1])
     ReadCMD(from, data);
 }
 
-void Socket::ConvertToByte(void* data)
+void Socket::CreateProfils(int id, sockaddr_in addr)
 {
-    
+    m_mProfils[id] = addr;
+}
+
+void Socket::LinkCmdFunc(Cmd cmd, std::function<void(const char*)> function)
+{
+    m_mFunction[cmd] = function;
 }
 
 void Socket::ReadCMD(sockaddr_in* from, char data[1024 + 1])
@@ -119,13 +127,16 @@ void Socket::ReadCMD(sockaddr_in* from, char data[1024 + 1])
         {
         case Cmd::CONNECT:
         {
-            char id[1];
+            /*char id[1];
 
             memcpy(id, data + offset, 1);
             offset++;
 
             ConnectPlayer(from, id);
-            offset += 1;
+            offset += 1;*/
+
+            m_mFunction[CONNECT](data); //pas que la data associer
+
             break;
         }
         }
@@ -142,14 +153,14 @@ void Socket::ConnectPlayer(sockaddr_in* from, char data[1])
 
     memcpy(&id, data, 1);
 
-    if (m_mPlayers.contains(id))
+    /*if (m_mPlayers.contains(id))
     {
 
     }
     else
     {
         m_mPlayers[id] = new PlayerState;
-    }
+    }*/
 
     //SendTo(Cmd::SUCCESS_CONNECT, "", *from);
 }
