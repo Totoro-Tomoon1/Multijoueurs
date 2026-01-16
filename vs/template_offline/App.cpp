@@ -30,11 +30,13 @@ void App::OnStart()
 
 
 	// 3D
-	tank = new Tank;
-	tank->DrawTank();
+	pTank = new Tank;
+	pTank->DrawTank();
 
 	// Camera
-	cpuEngine.GetCamera()->transform.pos.z = -50.0f;
+	XMFLOAT3* pos = pTank->GetPos();
+
+	cpuEngine.GetCamera()->transform.SetPosition(pos->x, pos->y + 5.0f, pos->z - 13.0f);
 }
 
 void App::OnUpdate()
@@ -45,23 +47,22 @@ void App::OnUpdate()
 	float dt = cpuTime.delta;
 
 	// 3D
-	tank->UpdateTank();
-
-
-	// Camera
-	cpuEngine.GetCamera()->transform.SetPosition(	tank->GetTankEntity()->transform.pos.x + (tank->GetTankEntity()->transform.sca.x * 0.5f), 
-													tank->GetTankEntity()->transform.pos.y + (tank->GetTankEntity()->transform.sca.y + 5.f), 
-													tank->GetTankEntity()->transform.pos.z/* - 5.f*/);
+	pTank->UpdateTank();
 	
-	//rotation
-	if (cpuInput.IsKey(VK_LEFT))
-		cpuEngine.GetCamera()->transform.AddYPR(-1.f * dt);
-	if (cpuInput.IsKey(VK_RIGHT))
-		cpuEngine.GetCamera()->transform.AddYPR(1.f * dt);
-	if (cpuInput.IsKey(VK_UP))
-		cpuEngine.GetCamera()->transform.AddXPR(-1.f * dt);
-	if (cpuInput.IsKey(VK_DOWN))
-		cpuEngine.GetCamera()->transform.AddXPR(1.f * dt);
+	// Camera
+	//if (cpuInput.IsKey('H'))
+	//	cpuEngine.GetCamera()->transform.pos.x -= 5.f * dt;
+	//if (cpuInput.IsKey('K'))
+	//	cpuEngine.GetCamera()->transform.pos.x += 5.f * dt;
+	//if (cpuInput.IsKey('J'))
+	//	cpuEngine.GetCamera()->transform.pos.z -= 5.f * dt;
+	//if (cpuInput.IsKey('U'))
+	//	cpuEngine.GetCamera()->transform.pos.z += 5.f * dt;
+	//if (cpuInput.IsKey(VK_SHIFT))
+	//	cpuEngine.GetCamera()->transform.pos.y -= 5.f * dt;
+	//if (cpuInput.IsKey(VK_SPACE))
+	//	cpuEngine.GetCamera()->transform.pos.y += 5.f * dt;
+
 }
 
 void App::OnExit()

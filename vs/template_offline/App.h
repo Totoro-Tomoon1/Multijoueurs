@@ -25,7 +25,8 @@ private:
 
 
 	// 3D
-	Tank* tank;
+	Tank* pTank;
+	float mAngle = 0.f;
 
 	cpu_entity* m_pBloc;
 };
