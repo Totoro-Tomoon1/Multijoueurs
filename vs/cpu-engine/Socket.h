@@ -39,10 +39,11 @@ public:
     void CheckData(sockaddr_in* from, char data[1024+1]);
 
 private:
+    //Receive
     void ReadCMD(sockaddr_in* from, char data[1024 + 1]);
 
     void ConnectPlayer(sockaddr_in* from, char data[1]);
-    void ExtractPosPlayer(char data[12]);
+    void ExtractPosPlayer(sockaddr_in* from, char data[12]);
 
     
 };

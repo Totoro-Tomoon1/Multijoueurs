@@ -56,7 +56,7 @@ void Socket::SendTo(int cmd, void* variable, sockaddr_in pAddr)
 {
     //convert void to byte    
 
-    uint32_t magic = MAGIC_NUMBER;
+    /*uint32_t magic = MAGIC_NUMBER;
     size_t var_len = strlen(variable);
     size_t buf_len = 4 + 1 + var_len;
 
@@ -78,7 +78,7 @@ void Socket::SendTo(int cmd, void* variable, sockaddr_in pAddr)
     if (send == SOCKET_ERROR)
         std::cout << "Failed to sent" << std::endl;
 
-    delete[] buf;
+    delete[] buf;*/
 }
 
 void Socket::CheckData(sockaddr_in* from, char data[1024 + 1])
@@ -108,7 +108,7 @@ void Socket::ReadCMD(sockaddr_in* from, char data[1024 + 1])
     memcpy(&cmd, data + offset, 1);
     offset++;
 
-    while (cmd < Cmd::END)
+    while (cmd != Cmd::END)
     {
         switch (cmd)
         {
@@ -120,6 +120,17 @@ void Socket::ReadCMD(sockaddr_in* from, char data[1024 + 1])
             offset++;
 
             ConnectPlayer(from, id);
+            offset += 1;
+            break;
+        }
+        case Cmd::POS_PLAYER:
+        {
+            char pos[12];
+
+            memcpy(pos, data + offset, 12);
+            offset += 12;
+
+            ExtractPosPlayer(from, pos);
             offset += 1;
             break;
         }
@@ -149,7 +160,7 @@ void Socket::ConnectPlayer(sockaddr_in* from, char data[1])
     SendTo(Cmd::SUCCESS_CONNECT, "", *from);
 }
 
-void Socket::ExtractPosPlayer(char data[12])
+void Socket::ExtractPosPlayer(sockaddr_in* from, char data[12])
 {
     XMFLOAT3 extractedPos;
 
@@ -167,5 +178,5 @@ void Socket::ExtractPosPlayer(char data[12])
 
     extractedPos = { ext_X, ext_Y, ext_Z };
 
-
+    SendTo(Cmd::POS_PLAYER, &extractedPos, *from);
 }
