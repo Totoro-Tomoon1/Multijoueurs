@@ -154,6 +154,6 @@ void Socket::ConnectPlayer(sockaddr_in* from, char data[1])
     //SendTo(Cmd::SUCCESS_CONNECT, "", *from);
 }
 
-void Socket::ExtractPosPlayer(char data[12])
+void Socket::ExtractPosPlayer(sockaddr_in* addr, char data[12])
 {
 }
