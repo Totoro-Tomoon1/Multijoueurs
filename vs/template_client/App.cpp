@@ -50,7 +50,10 @@ void App::OnStart()
 	Data data;
 	data.Init(Cmd::CONNECT, &id, TYPE_INT);
 
-	mSock->SendTo(1, data, SERVEUR); //connect msg
+	for (int i = 0; i < 600; i++)
+	{
+		mSock->SendTo(data, SERVEUR); //connect msg
+	}
 
 	HANDLE thread = CreateThread(NULL, NULL, GetMSG, mSock, NULL, NULL);
 }
@@ -58,7 +61,7 @@ void App::OnStart()
 void App::OnUpdate()
 {
 	// YOUR CODE HERE
-	//mSock->FinalSend();
+	mSock->FinalSend(1);
 }
 
 void App::OnExit()

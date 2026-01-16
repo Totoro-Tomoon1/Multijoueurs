@@ -3,14 +3,14 @@
 #include <WinSock2.h>
 #include <ws2tcpip.h>
 #pragma comment(lib, "Ws2_32.lib")
-#include "Sockets.h"
+#include "SOCKETS.h"
 
 #include <functional>
 
 enum Cmd {
     NONE,
-    CONNECT,
-    SUCCESS_CONNECT,
+    CONNECT,/*
+    SUCCESS_CONNECT,*/
     POS_PLAYER,
     END
 };
@@ -26,7 +26,7 @@ class Socket
 {
 private:
     std::map<int, sockaddr_in> m_mProfils;
-    std::map< int, std::vector< const char*>> m_mMsg;
+    std::map< int, std::vector<Data>> m_mMsg;
 
     std::map<Cmd, std::function<void(const char*)>> m_mFunction;
 
@@ -41,8 +41,8 @@ public:
     virtual void InitADDR(PCSTR path, int port);
 
     char* RecFrom(const char* buf = "");
-    void SendTo(int id, Data data, int to);
-    void FinalSend();
+    void SendTo(Data data, int to);
+    void FinalSend(int id);
 
     void CheckData(sockaddr_in* from, char data[1024+1]);
 

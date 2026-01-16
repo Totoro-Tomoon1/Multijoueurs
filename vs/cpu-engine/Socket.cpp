@@ -53,9 +53,9 @@ char* Socket::RecFrom(const char* buf)
     }
 }
 
-void Socket::SendTo(int id, Data data, int to)
+void Socket::SendTo(Data data, int to)
 {
-    m_mMsg[to].push_back(data.GetByte());
+    m_mMsg[to].push_back(data);
 
     /*uint32_t magic = MAGIC_NUMBER;
     size_t var_len = data.GetSize();
@@ -80,8 +80,65 @@ void Socket::SendTo(int id, Data data, int to)
     delete[] buf;*/
 }
 
-void Socket::FinalSend()
+void Socket::FinalSend(int id)
 {
+    for (const auto& [key, vector] : m_mMsg)
+    {
+        size_t var_len = 0;
+
+        for (Data data : vector)
+        {
+            var_len += data.GetSize();
+        }
+
+        if (var_len == 0) return;
+
+        uint32_t magic = MAGIC_NUMBER;
+
+        size_t buf_len = 4 + 1 + var_len;
+
+        std::vector<char*> buffers;
+
+        float nbB = (float)buf_len / 1024.f;
+
+        for (int i = 0; i < nbB; i++)
+        {
+            char* buf = new char[buf_len];
+            buffers.push_back(buf);
+        }        
+
+        size_t offset = 0;
+        char* currentBuf = buffers[0];
+        int currentIndex = 0;
+
+        memcpy(currentBuf + offset, &magic, 4);
+        offset += 3;
+
+        memcpy(currentBuf + offset, &id, 1);
+        offset++;
+
+        for (Data data : vector)
+        {
+            if (offset + data.GetSize() >= 1024)
+            {
+                currentBuf = buffers[currentIndex + 1];
+                currentIndex++;
+                offset = 0;
+            }
+
+            memcpy(currentBuf + offset, data.GetByte(), data.GetSize());
+            offset += data.GetSize();
+        }
+
+        for (char* buf : buffers)
+        {
+            int send = sendto(sock, buf, strlen(buf), 0, (sockaddr*)&m_mProfils[key], sizeof(m_mProfils[key]));
+            if (send == SOCKET_ERROR)
+                std::cout << "Failed to sent" << std::endl;
+
+            delete[] buf;
+        }
+    }
 }
 
 void Socket::CheckData(sockaddr_in* from, char data[1024 + 1])
