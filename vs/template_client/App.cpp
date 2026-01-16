@@ -50,6 +50,10 @@ void App::OnStart()
 	mSock->SendTo(data, mSock->addr); //connect msg
 
 	HANDLE thread = CreateThread(NULL, NULL, GetMSG, mSock, NULL, NULL);
+	//sock->SendTo(Cmd::CONNECT, "coucou", sock->addr); //connect msg
+	//sock->SendTo(Cmd::POS_PLAYER, "coucou", sock->addr); //playerPOs test
+
+	HANDLE thread = CreateThread(NULL, NULL, GetMSG, sock, NULL, NULL);
 }
 
 void App::OnUpdate()
