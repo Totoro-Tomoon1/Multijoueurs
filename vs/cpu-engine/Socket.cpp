@@ -56,28 +56,6 @@ char* Socket::RecFrom(const char* buf)
 void Socket::SendTo(Data data, int to)
 {
     m_mMsg[to].push_back(data);
-
-    /*uint32_t magic = MAGIC_NUMBER;
-    size_t var_len = data.GetSize();
-    size_t buf_len = 4 + 1 + var_len;
-
-    char* buf = new char[buf_len];
-
-    size_t offset = 0;
-
-    memcpy(buf + offset, &magic, 4);
-    offset += 4;
-
-    memcpy(buf + offset, &id, 1);
-    offset++;
-
-    memcpy(buf + offset, data.GetByte(), var_len);
-
-    int send = sendto(sock, buf, strlen(buf), 0, (sockaddr*)&pAddr, sizeof(pAddr));
-    if (send == SOCKET_ERROR)
-        std::cout << "Failed to sent" << std::endl;
-
-    delete[] buf;*/
 }
 
 void Socket::FinalSend(int id)
@@ -178,7 +156,7 @@ void Socket::ReadCMD(sockaddr_in* from, char data[1024 + 1])
     memcpy(&cmd, data + offset, 1);
     offset++;
 
-    while (cmd < Cmd::END)
+    while (cmd != Cmd::END)
     {
         switch (cmd)
         {

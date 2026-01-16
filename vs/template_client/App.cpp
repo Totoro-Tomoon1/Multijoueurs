@@ -50,10 +50,7 @@ void App::OnStart()
 	Data data;
 	data.Init(Cmd::CONNECT, &id, TYPE_INT);
 
-	for (int i = 0; i < 600; i++)
-	{
-		mSock->SendTo(data, SERVEUR); //connect msg
-	}
+	mSock->SendTo(data, SERVEUR); //connect msg
 
 	HANDLE thread = CreateThread(NULL, NULL, GetMSG, mSock, NULL, NULL);
 }
