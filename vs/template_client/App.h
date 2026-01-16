@@ -21,4 +21,6 @@ private:
 	inline static App* s_pApp = nullptr;
 
 	Socket* mSock = nullptr;
+
+	int mMsgId = 1;
 };

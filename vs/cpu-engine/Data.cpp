@@ -12,7 +12,7 @@ void Data::Init(Cmd cmd, void* data, Type type)
 
 	switch (mType)
 	{
-	case TYPE_INT:
+	case TYPE_INT1:
 	{
 		var_len = 1;
 
@@ -31,4 +31,35 @@ void Data::Init(Cmd cmd, void* data, Type type)
 	mByte = buf;
 
 	mSize = 1 + var_len;
+
+	Data test;
+	test.ByteInit(TYPE_INT1, mByte);
+}
+
+void Data::ByteInit(Type type, const char* byte)
+{
+	int extract = 0;
+	int test = 9;
+	switch (type)
+	{
+    case TYPE_INT1:
+	{
+		memcpy(&mData, byte + 1, 1);
+
+        int test = mData;
+        std::cout << test << " " << mData << std::endl;
+        break;
+    } 
+	case TYPE_INT4:
+	{
+
+		memcpy(mData, byte + 1, 4);
+
+		break;
+	}
+	default:
+	{
+		break;
+	}
+	}
 }

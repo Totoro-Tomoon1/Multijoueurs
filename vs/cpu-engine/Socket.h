@@ -10,7 +10,7 @@
 enum Cmd {
     NONE,
     CONNECT,
-    SUCCESS_CONNECT,
+    //SUCCESS_CONNECT,
     POS_PLAYER,
     END
 };

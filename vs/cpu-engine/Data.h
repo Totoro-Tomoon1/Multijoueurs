@@ -2,7 +2,8 @@
 #include "Socket.h"
 
 enum Type {
-    TYPE_INT
+    TYPE_INT1,
+    TYPE_INT4,
 };
 
 class Data 
@@ -16,6 +17,7 @@ private:
 
 public:
     void Init(Cmd cmd, void* data, Type type);
+    void ByteInit(Type type, const char* byte);
 
     const char* GetByte() { return mByte; }
     int GetSize() { return mSize; }

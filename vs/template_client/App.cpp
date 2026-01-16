@@ -48,7 +48,8 @@ void App::OnStart()
 	std::cin >> id;
 
 	Data data;
-	data.Init(Cmd::CONNECT, &id, TYPE_INT);
+	data.Init(Cmd::CONNECT, &id, TYPE_INT1);
+
 
 	mSock->SendTo(1, data, SERVEUR); //connect msg
 
