@@ -46,11 +46,9 @@ char* Socket::RecFrom(const char* buf)
     }
     else
     {
-        CheckData(data);
-
         data[received] = 0;
 
-        std::cout << data << std::endl;
+        CheckData(&from, data);
     }
 }
 
@@ -79,17 +77,16 @@ void Socket::SendTo(int cmd, void* variable, sockaddr_in pAddr)
     int send = sendto(sock, buf, strlen(buf), 0, (sockaddr*)&pAddr, sizeof(pAddr));
     if (send == SOCKET_ERROR)
         std::cout << "Failed to sent" << std::endl;
+
+    delete[] buf;
 }
 
-void Socket::CheckData(char data[1024 + 1])
+void Socket::CheckData(sockaddr_in* from, char data[1024 + 1])
 {
-    int offset = 0;
-
     //Check magic number
     char magic_number[4];
 
     memcpy(magic_number, data, 4);
-    offset += 4;
 
     char test[4];
     uint32_t magic = MAGIC_NUMBER;
@@ -99,25 +96,57 @@ void Socket::CheckData(char data[1024 + 1])
 
     std::cout << "magic number correct" << std::endl;
 
-    //Check cmd
+    ReadCMD(from, data);
+}
+
+void Socket::ReadCMD(sockaddr_in* from, char data[1024 + 1])
+{
+    int offset = 4;
+
     int cmd = 0;
 
     memcpy(&cmd, data + offset, 1);
     offset++;
 
-    switch (cmd)
+    while (cmd < Cmd::END)
     {
-    case 1: //Connect
-    {
-        
-        break;
+        switch (cmd)
+        {
+        case Cmd::CONNECT:
+        {
+            char id[1];
+
+            memcpy(id, data + offset, 1);
+            offset++;
+
+            ConnectPlayer(from, id);
+            offset += 1;
+            break;
+        }
+        }
+
+        memcpy(&cmd, data + offset, 1);
     }
-    case 2:
+
+    std::cout << "end read" << std::endl;
+}
+
+void Socket::ConnectPlayer(sockaddr_in* from, char data[1])
+{
+    int id = 0;
+
+    memcpy(&id, data, 1);
+
+    if (m_mPlayers.contains(id))
     {
 
-        break;
     }
+    else
+    {
+        m_mPlayers[id] = new PlayerState;
     }
+
+    SendTo(Cmd::SUCCESS_CONNECT, "", *from);
 }
 
 void Socket::ExtractPosPlayer(char data[12])

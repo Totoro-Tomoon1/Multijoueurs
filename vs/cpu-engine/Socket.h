@@ -8,11 +8,21 @@
 enum Cmd {
     NONE,
     CONNECT,
-    POS_PLAYER
+    SUCCESS_CONNECT,
+    POS_PLAYER,
+    END
+};
+
+class PlayerState
+{
+
 };
 
 class Socket
 {
+private:
+    std::map<int, PlayerState*>  m_mPlayers;
+
 public:
     SOCKET sock;
     sockaddr_in addr;
@@ -26,9 +36,12 @@ public:
     char* RecFrom(const char* buf = "");
     void SendTo(int cmd, void* variable, sockaddr_in pAddr);
 
-    void CheckData(char data[1024+1]);
+    void CheckData(sockaddr_in* from, char data[1024+1]);
 
 private:
+    void ReadCMD(sockaddr_in* from, char data[1024 + 1]);
+
+    void ConnectPlayer(sockaddr_in* from, char data[1]);
     void ExtractPosPlayer(char data[12]);
 
     

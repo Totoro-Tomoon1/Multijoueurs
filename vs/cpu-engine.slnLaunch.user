@@ -4,12 +4,13 @@
     "Projects": [
       {
         "Path": "template\\template.vcxproj",
-        "Action": "Start",
+        "Action": "StartWithoutDebugging",
         "DebugTarget": "Débogueur Windows local"
       },
       {
         "Path": "template_client\\template_client.vcxproj",
-        "Action": "StartWithoutDebugging"
+        "Action": "Start",
+        "DebugTarget": "Débogueur Windows local"
       }
     ]
   }
