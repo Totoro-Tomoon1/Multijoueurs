@@ -91,6 +91,7 @@
     <ClInclude Include="cpu_entity.h" />
     <ClInclude Include="cpu_manager.h" />
     <ClInclude Include="cpu_fsm.h" />
+    <ClInclude Include="Data.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Serveur.h" />
     <ClInclude Include="Socket.h" />
@@ -110,6 +111,7 @@
     <ClCompile Include="cpu_entity.cpp" />
     <ClCompile Include="cpu_manager.cpp" />
     <ClCompile Include="cpu_fsm.cpp" />
+    <ClCompile Include="Data.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Release|x64'">Create</PrecompiledHeader>

@@ -18,10 +18,14 @@ class PlayerState
 
 };
 
+class Data;
+
 class Socket
 {
 private:
     std::map<int, PlayerState*>  m_mPlayers;
+
+    //std::map< sockaddr_in, std::vector< const char*>> m_mMsg;
 
 public:
     SOCKET sock;
@@ -34,11 +38,14 @@ public:
     virtual void InitADDR(PCSTR path, int port);
 
     char* RecFrom(const char* buf = "");
-    void SendTo(int cmd, const char* variable, sockaddr_in pAddr);
+    void SendTo(Data data, sockaddr_in pAddr);
+    void FinalSend();
 
     void CheckData(sockaddr_in* from, char data[1024+1]);
 
 private:
+    void ConvertToByte(void* data);
+
     void ReadCMD(sockaddr_in* from, char data[1024 + 1]);
 
     void ConnectPlayer(sockaddr_in* from, char data[1]);

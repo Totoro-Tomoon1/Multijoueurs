@@ -1,5 +1,6 @@
 #include "pch.h"
 #include "Socket.h"
+#include "Data.h"
 
 #define MAGIC_NUMBER 0xFF71FE3F
 
@@ -52,10 +53,12 @@ char* Socket::RecFrom(const char* buf)
     }
 }
 
-void Socket::SendTo(int cmd, const char* variable, sockaddr_in pAddr)
+void Socket::SendTo(Data data, sockaddr_in pAddr)
 {
+    //m_mMsg[pAddr].push_back(data.GetByte());
+
     uint32_t magic = MAGIC_NUMBER;
-    size_t var_len = strlen(variable);
+    size_t var_len = data.GetSize();
     size_t buf_len = 4 + 1 + var_len;
 
     char* buf = new char[buf_len];
@@ -65,18 +68,17 @@ void Socket::SendTo(int cmd, const char* variable, sockaddr_in pAddr)
     memcpy(buf + offset, &magic, 4);
     offset += 4;
 
-    uint8_t cmd8 = (uint8_t)cmd;
-
-    memcpy(buf + offset, &cmd8, 1);
-    offset++;
-
-    memcpy(buf + offset, variable, var_len);
+    memcpy(buf + offset, data.GetByte(), var_len);
 
     int send = sendto(sock, buf, strlen(buf), 0, (sockaddr*)&pAddr, sizeof(pAddr));
     if (send == SOCKET_ERROR)
         std::cout << "Failed to sent" << std::endl;
 
     delete[] buf;
+}
+
+void Socket::FinalSend()
+{
 }
 
 void Socket::CheckData(sockaddr_in* from, char data[1024 + 1])
@@ -95,6 +97,11 @@ void Socket::CheckData(sockaddr_in* from, char data[1024 + 1])
     std::cout << "magic number correct" << std::endl;
 
     ReadCMD(from, data);
+}
+
+void Socket::ConvertToByte(void* data)
+{
+    
 }
 
 void Socket::ReadCMD(sockaddr_in* from, char data[1024 + 1])
@@ -144,7 +151,7 @@ void Socket::ConnectPlayer(sockaddr_in* from, char data[1])
         m_mPlayers[id] = new PlayerState;
     }
 
-    SendTo(Cmd::SUCCESS_CONNECT, "", *from);
+    //SendTo(Cmd::SUCCESS_CONNECT, "", *from);
 }
 
 void Socket::ExtractPosPlayer(char data[12])

@@ -36,27 +36,26 @@ void App::OnStart()
 
 	SOCKETS::Start();
 
-	Socket* sock = new Socket;
-	sock->InitADDR("127.0.0.1", 1888);
+	mSock = new Socket;
+	mSock->InitADDR("127.0.0.1", 1888);
 
 	int id = 0;
 
 	std::cout << "Select you id" << std::endl;
 	std::cin >> id;
 
-	uint8_t id8 = (uint8_t)id;
-	char cid;
+	Data data;
+	data.Init(Cmd::CONNECT, &id, TYPE_INT);
 
-	memcpy(&cid, &id8, 1);
+	mSock->SendTo(data, mSock->addr); //connect msg
 
-	sock->SendTo(Cmd::CONNECT, &cid, sock->addr); //connect msg
-
-	HANDLE thread = CreateThread(NULL, NULL, GetMSG, sock, NULL, NULL);
+	HANDLE thread = CreateThread(NULL, NULL, GetMSG, mSock, NULL, NULL);
 }
 
 void App::OnUpdate()
 {
 	// YOUR CODE HERE
+	//mSock->FinalSend();
 }
 
 void App::OnExit()
