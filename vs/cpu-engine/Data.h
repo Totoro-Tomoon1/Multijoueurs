@@ -1,6 +1,7 @@
 #pragma once
 #include "Socket.h"
 
+
 enum Type {
     TYPE_INT1,
     TYPE_INT4,
@@ -21,5 +22,12 @@ public:
 
     const char* GetByte() { return mByte; }
     int GetSize() { return mSize; }
+    
+
+private:
+    void convert(int i);
+    void convert(float f);
+    void convert(char c);
+    
 };
 
