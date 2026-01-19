@@ -21,7 +21,7 @@
             "property-lib": false,
             "property-pch": true,
             "property-vcpkg": false,
-            "property-window": true
+            "property-window": false
         },
         "31C6748D-6EF8-34E4-0B45-78A4643836D8": {
             "config-debug": {
@@ -68,7 +68,7 @@
             "property-lib": false,
             "property-pch": true,
             "property-vcpkg": false,
-            "property-window": true
+            "property-window": false
         }
     },
     "projects_name_to_guid": {
