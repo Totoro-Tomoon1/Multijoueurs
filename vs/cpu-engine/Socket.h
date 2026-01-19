@@ -15,18 +15,21 @@ enum Cmd {
     END
 };
 
+class Data;
+
 class PlayerData
 {
-
+public:
+    sockaddr_in ip;
+    std::vector<Data> mMsg;
+    int idMsg = 1; // 0 < idMsg < 256
+    int lastIdMsg = 0;
 };
-
-class Data;
 
 class Socket
 {
 private:
-    std::map<int, sockaddr_in> m_mProfils;
-    std::map< int, std::vector<Data>> m_mMsg;
+    std::map<int, PlayerData> m_mProfils;
 
     std::map<Cmd, std::function<void(const char*)>> m_mFunction;
 
@@ -42,7 +45,7 @@ public:
 
     char* RecFrom(const char* buf = "");
     void SendTo(Data data, int to);
-    void FinalSend(int id);
+    void FinalSend();
 
     void CheckData(sockaddr_in* from, char data[1024+1]);
 

@@ -55,16 +55,16 @@ char* Socket::RecFrom(const char* buf)
 
 void Socket::SendTo(Data data, int to)
 {
-    m_mMsg[to].push_back(data);
+    m_mProfils[to].mMsg.push_back(data);
 }
 
-void Socket::FinalSend(int id)
+void Socket::FinalSend()
 {
-    for (const auto& [key, vector] : m_mMsg)
+    for (auto& [key, data] : m_mProfils)
     {
         size_t var_len = 0;
 
-        for (Data data : vector)
+        for (Data data : data.mMsg)
         {
             var_len += data.GetSize();
         }
@@ -92,10 +92,17 @@ void Socket::FinalSend(int id)
         memcpy(currentBuf + offset, &magic, 4);
         offset += 3;
 
+        int id = data.idMsg;
+
+        data.idMsg++;
+
+        if (data.idMsg == 256)
+            data.idMsg = 1;
+
         memcpy(currentBuf + offset, &id, 1);
         offset++;
 
-        for (Data data : vector)
+        for (Data data : data.mMsg)
         {
             if (offset + data.GetSize() >= 1024)
             {
@@ -134,12 +141,18 @@ void Socket::CheckData(sockaddr_in* from, char data[1024 + 1])
 
     std::cout << "magic number correct" << std::endl;
 
+    //check id
+    char id[1];
+    memcpy(id, data + 4, 1);
+
+    int diff = id - 
+
     ReadCMD(from, data);
 }
 
 void Socket::CreateProfils(int id, sockaddr_in addr)
 {
-    m_mProfils[id] = addr;
+    m_mProfils[id].ip = addr;
 }
 
 void Socket::LinkCmdFunc(Cmd cmd, std::function<void(const char*)> function)

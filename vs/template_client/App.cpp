@@ -58,7 +58,7 @@ void App::OnStart()
 void App::OnUpdate()
 {
 	// YOUR CODE HERE
-	mSock->FinalSend(1);
+	mSock->FinalSend();
 }
 
 void App::OnExit()
