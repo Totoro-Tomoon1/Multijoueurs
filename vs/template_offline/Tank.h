@@ -10,6 +10,8 @@ class Tank
 
 	std::vector<cpu_entity*> m_pEntitys;
 
+	cpu_camera* m_pCamera;
+
 	// Ressources
 	cpu_mesh m_meshWheels;
 	cpu_mesh m_meshTurret;
@@ -23,7 +25,7 @@ class Tank
 	std::vector<Missile*> m_vMissile;
 
 	// variables
-	XMFLOAT3* pos;
+	XMFLOAT3 pos;
 	float mAngle = 0.f;
 	float mEcartWT;
 	float mEcartTC;

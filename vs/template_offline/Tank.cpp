@@ -6,6 +6,8 @@ Tank::Tank()
 	m_pEntityWheels = nullptr;
 	m_pEntityTurret = nullptr;
 	m_pEntityCanon = nullptr;
+
+	m_pCamera = cpuEngine.GetCamera();
 }
 
 Tank::~Tank()
@@ -39,12 +41,12 @@ void Tank::CreateTank()
 	// pos
 	mEcartWT = (m_pEntityWheels->transform.sca.y + m_pEntityTurret->transform.sca.y);
 	mEcartTC = (m_pEntityCanon->transform.sca.z + m_pEntityTurret->transform.sca.z);
-	pos = &m_pEntityTurret->transform.pos;
-	pos->y += 5.0f;
 
 	m_pEntityTurret->transform.pos.y = m_pEntityWheels->transform.pos.y + mEcartWT;
 	m_pEntityCanon->transform.pos.y = m_pEntityTurret->transform.pos.y;
 	m_pEntityCanon->transform.pos.z = m_pEntityTurret->transform.pos.z + mEcartTC;
+
+	pos = m_pEntityTurret->transform.pos;
 }
 
 void Tank::DestroyTank()
@@ -98,21 +100,23 @@ void Tank::RotateTank(float dt)
 	{
 		mAngle -= 1.f * dt;
 		m_pEntityTurret->transform.AddYPR(-1.f * dt);
-		m_pEntityCanon->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_UP, 13.f, mAngle);
+		m_pEntityCanon->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_UP, mEcartTC, mAngle);
 
-		cpuEngine.GetCamera()->transform.OrbitAroundAxis(*pos, CPU_UP, 13.f, mAngle);
-		cpuEngine.GetCamera()->transform.LookAt(m_pEntityTurret->transform.pos.x, m_pEntityTurret->transform.pos.y, m_pEntityTurret->transform.pos.z);
+		XMFLOAT3 centerRotat = { pos.x, m_pCamera->transform.pos.y, pos.z };
+
+		m_pCamera->transform.OrbitAroundAxis(centerRotat, CPU_UP, 13.f, mAngle);
+		m_pCamera->transform.LookAt(m_pEntityTurret->transform.pos.x, m_pEntityTurret->transform.pos.y, m_pEntityTurret->transform.pos.z);
 	}
 	if (cpuInput.IsKey(VK_RIGHT))
 	{
 		mAngle += 1.f * dt;
 		m_pEntityTurret->transform.AddYPR(1.f * dt);
-		m_pEntityCanon->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_UP, 13.f, mAngle);
+		m_pEntityCanon->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_UP, mEcartTC, mAngle);
 
-		XMFLOAT3 centerRotate = {pos->x, cpuEngine.GetCamera()->transform.pos.y, pos->z};
+		XMFLOAT3 centerRotat = { pos.x, m_pCamera->transform.pos.y, pos.z };
 
-		cpuEngine.GetCamera()->transform.OrbitAroundAxis(centerRotate, CPU_UP, 13.f, mAngle);
-		cpuEngine.GetCamera()->transform.LookAt(m_pEntityTurret->transform.pos.x, m_pEntityTurret->transform.pos.y, m_pEntityTurret->transform.pos.z);
+		m_pCamera->transform.OrbitAroundAxis(centerRotat, CPU_UP, 13.f, mAngle);
+		m_pCamera->transform.LookAt(m_pEntityTurret->transform.pos.x, m_pEntityTurret->transform.pos.y, m_pEntityTurret->transform.pos.z);
 	}
 	if (cpuInput.IsKey(VK_UP))
 	{
@@ -120,8 +124,9 @@ void Tank::RotateTank(float dt)
 		m_pEntityTurret->transform.AddXPR(-1.f * dt);
 		m_pEntityCanon->transform.AddXPR(-1.f * dt);
 		m_pEntityCanon->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_RIGHT, mEcartTC, mAngle);
-		cpuEngine.GetCamera()->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_RIGHT, -13.f, mAngle);
-		cpuEngine.GetCamera()->transform.LookAt(m_pEntityTurret->transform.pos.x, m_pEntityTurret->transform.pos.y, m_pEntityTurret->transform.pos.z);
+
+		m_pCamera->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_RIGHT, -13.f, mAngle);
+		m_pCamera->transform.LookAt(m_pEntityTurret->transform.pos.x, m_pEntityTurret->transform.pos.y, m_pEntityTurret->transform.pos.z);
 	}
 	if (cpuInput.IsKey(VK_DOWN))
 	{
@@ -129,7 +134,8 @@ void Tank::RotateTank(float dt)
 		m_pEntityTurret->transform.AddXPR(1.f * dt);
 		m_pEntityCanon->transform.AddXPR(1.f * dt);
 		m_pEntityCanon->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_RIGHT, mEcartTC, mAngle);
-		cpuEngine.GetCamera()->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_RIGHT, -13.f, mAngle);
-		cpuEngine.GetCamera()->transform.LookAt(m_pEntityTurret->transform.pos.x, m_pEntityTurret->transform.pos.y, m_pEntityTurret->transform.pos.z);
+
+		m_pCamera->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_RIGHT, -13.f, mAngle);
+		m_pCamera->transform.LookAt(m_pEntityTurret->transform.pos.x, m_pEntityTurret->transform.pos.y, m_pEntityTurret->transform.pos.z);
 	}
 }
