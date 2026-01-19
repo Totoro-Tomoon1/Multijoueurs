@@ -17,19 +17,55 @@ App::~App()
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
+DWORD WINAPI GetMSG(LPVOID lpParam)
+{
+	Socket* sock = (Socket*)lpParam;
+
+	while (true)
+	{
+		sock->RecFrom();
+	}
+
+	return 1;
+}
+
 void App::OnStart()
 {
 	// YOUR CODE HERE
+	Sleep(1000);
+
+	SOCKETS::Start();
+
+	mSock = new Socket;
+	mSock->InitADDR("127.0.0.1", 1888);
+
+	int id = 0;
+
+	std::cout << "Select you id" << std::endl;
+	std::cin >> id;
+
+	Data data;
+	data.Init(Cmd::CONNECT, &id, TYPE_INT);
+
+	mSock->SendTo(data, mSock->addr); //connect msg
+
+	HANDLE thread = CreateThread(NULL, NULL, GetMSG, mSock, NULL, NULL);
+	//sock->SendTo(Cmd::CONNECT, "coucou", sock->addr); //connect msg
+	//sock->SendTo(Cmd::POS_PLAYER, "coucou", sock->addr); //playerPOs test
+
+	HANDLE thread = CreateThread(NULL, NULL, GetMSG, sock, NULL, NULL);
 }
 
 void App::OnUpdate()
 {
 	// YOUR CODE HERE
+	//mSock->FinalSend();
 }
 
 void App::OnExit()
 {
 	// YOUR CODE HERE
+	SOCKETS::Release();
 }
 
 void App::OnRender(int pass)

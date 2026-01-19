@@ -1,5 +1,7 @@
 #pragma once
 
+class Socket;
+
 class App
 {
 public:
@@ -17,4 +19,6 @@ public:
 
 private:
 	inline static App* s_pApp = nullptr;
+
+	Socket* mSock = nullptr;
 };
