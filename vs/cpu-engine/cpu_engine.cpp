@@ -561,6 +561,8 @@ void cpu_engine::Render_RecalculateMatrices()
 		if ( pEntity->dead )
 			continue;
 
+		if (pEntity->pMesh == nullptr) continue;
+
 		// World
 		XMMATRIX matWorld = XMLoadFloat4x4(&pEntity->transform.GetWorld());
 

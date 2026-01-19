@@ -3,7 +3,7 @@
 struct cpu_entity : public cpu_object
 {
 public:
-	cpu_mesh* pMesh;
+	cpu_mesh* pMesh = nullptr;
 	cpu_transform transform;
 	XMFLOAT3 view;
 	cpu_material* pMaterial;

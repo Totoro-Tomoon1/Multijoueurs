@@ -21,7 +21,7 @@ void App::OnStart()
 {
 	// YOUR CODE HERE
 	
-	m_mesh.CreateSphere(5.f);
+	m_mesh.CreateCube(5.f);
 	m_material.color = cpu::ToColor(255, 255, 255);
 	m_pBloc = cpuEngine.CreateEntity();
 	m_pBloc->pMesh = &m_mesh;
@@ -31,12 +31,15 @@ void App::OnStart()
 
 	// 3D
 	pTank = new Tank;
-	pTank->DrawTank();
+	pTank->CreateTank();
 
 	// Camera
 	XMFLOAT3* pos = pTank->GetPos();
 
 	cpuEngine.GetCamera()->transform.SetPosition(pos->x, pos->y + 5.0f, pos->z - 13.0f);
+
+	//Ressource
+	meshMissile.CreateSphere(0.5f, 12, 12, cpu::ToColor(0, 0, 0));
 }
 
 void App::OnUpdate()
@@ -48,21 +51,6 @@ void App::OnUpdate()
 
 	// 3D
 	pTank->UpdateTank();
-	
-	// Camera
-	//if (cpuInput.IsKey('H'))
-	//	cpuEngine.GetCamera()->transform.pos.x -= 5.f * dt;
-	//if (cpuInput.IsKey('K'))
-	//	cpuEngine.GetCamera()->transform.pos.x += 5.f * dt;
-	//if (cpuInput.IsKey('J'))
-	//	cpuEngine.GetCamera()->transform.pos.z -= 5.f * dt;
-	//if (cpuInput.IsKey('U'))
-	//	cpuEngine.GetCamera()->transform.pos.z += 5.f * dt;
-	//if (cpuInput.IsKey(VK_SHIFT))
-	//	cpuEngine.GetCamera()->transform.pos.y -= 5.f * dt;
-	//if (cpuInput.IsKey(VK_SPACE))
-	//	cpuEngine.GetCamera()->transform.pos.y += 5.f * dt;
-
 }
 
 void App::OnExit()

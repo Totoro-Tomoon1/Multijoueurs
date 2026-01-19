@@ -7,10 +7,13 @@ class Tank
 	cpu_entity* m_pEntityWheels;
 	cpu_entity* m_pEntityTurret;
 	cpu_entity* m_pEntityCanon;
+	cpu_entity* m_pFire;
 
 	std::vector<cpu_entity*> m_pEntitys;
 
 	cpu_camera* m_pCamera;
+
+	Missile* m_pMissile;
 
 	// Ressources
 	cpu_mesh m_meshWheels;
@@ -20,15 +23,14 @@ class Tank
 	cpu_material m_materialTurret;
 	cpu_material m_materialCanon;
 
-	XMFLOAT3 m_color = cpu::ToColor(200, 50, 50);		// mettre en aleatoire et garder pour le respawn sur un .txt
-
-	std::vector<Missile*> m_vMissile;
+	XMFLOAT3 m_color = cpu::ToColor(200, 50, 50);	// mettre en aleatoire et garder pour le respawn sur un .txt
 
 	// variables
 	XMFLOAT3 pos;
-	float mAngle = 0.f;
-	float mEcartWT;
-	float mEcartTC;
+	float mAngleLR = 0.0f;
+	float mAngleUD = 0.0f;
+	float mEcartWT = 0.0f;
+	float mEcartTC = 0.0f;
 
 public:
 	Tank();
@@ -42,7 +44,7 @@ public:
 	void UpdateTank();
 	void RotateTank(float dt);
 
-	cpu_entity* GetTankEntity() { return m_pEntityWheels; }
 	std::vector<cpu_entity*> GetEntitys() { return m_pEntitys; }
 	XMFLOAT3* GetPos() { return &m_pEntityTurret->transform.pos; }
+	XMFLOAT3* GetCanon() { return &m_pEntityCanon->transform.pos; }
 };

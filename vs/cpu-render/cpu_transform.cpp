@@ -159,7 +159,7 @@ void cpu_transform::AddYPR(float yaw, float pitch, float roll)
 	dir.z = rot._33;
 }
 
-void cpu_transform::AddXPR(float yaw, float pitch, float roll)
+void cpu_transform::AddXPR(float yaw, float pitch, float roll) //a retirer
 {
 	XMVECTOR axisDir = XMLoadFloat3(&dir);
 	XMVECTOR axisRight = XMLoadFloat3(&right);
