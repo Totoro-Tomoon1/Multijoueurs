@@ -46,13 +46,12 @@ void Data::ByteInit(Type type, const char* byte)
 	{
 		memcpy(&mData, byte + 1, 1);
 
-        int test = mData;
-        std::cout << test << " " << mData << std::endl;
+        //int test = *(int *)mData;
+        //std::cout << test << " " << mData << std::endl;
         break;
     } 
 	case TYPE_INT4:
 	{
-
 		memcpy(mData, byte + 1, 4);
 
 		break;
