@@ -1,7 +1,5 @@
 #pragma once
 
-class Tank;
-
 class Missile
 {
 	cpu_entity* m_pEntity;
@@ -11,7 +9,7 @@ class Missile
 	cpu_fsm<Missile>* m_pFSM;
 
 
-	float speed = 150.0f;
+	float speed = 75.0f;
 
 public:
 	Missile();

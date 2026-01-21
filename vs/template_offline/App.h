@@ -18,6 +18,9 @@ public:
 
 	cpu_mesh meshMissile;
 
+	//UI
+	cpu_texture m_texture;
+
 private:
 	inline static App* s_pApp = nullptr;
 

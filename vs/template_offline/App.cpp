@@ -20,13 +20,14 @@ App::~App()
 void App::OnStart()
 {
 	// YOUR CODE HERE
+	m_texture.Load("crosshair.png");
 	
 	m_mesh.CreateCube(5.f);
 	m_material.color = cpu::ToColor(255, 255, 255);
 	m_pBloc = cpuEngine.CreateEntity();
 	m_pBloc->pMesh = &m_mesh;
 	m_pBloc->pMaterial = &m_material;
-	m_pBloc->transform.pos = { 0.f, 0.f, 20.f };
+	m_pBloc->transform.pos = { 10.f, 0.f, 50.f };
 
 
 	// 3D

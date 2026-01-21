@@ -1,6 +1,5 @@
 #include "pch.h"
 #include "Missile.h"
-#include "Tank.h"
 
 #include <iostream>
 
@@ -29,8 +28,32 @@ void Missile::UpdateMissile()
 {
 	// DeltaTime
 	float dt = cpuTime.delta;
+	
+	if (m_pEntity != NULL)
+	{
+		m_pEntity->transform.Move(speed * dt);
 
-	m_pEntity->transform.Move(speed * dt);
+		m_pEntity->transform.dir.y -= (9.80665f * dt) / 70;
+
+		XMFLOAT3 newDir = m_pEntity->transform.dir;
+
+		float length = sqrtf(newDir.x * newDir.x + newDir.y * newDir.y + newDir.z * newDir.z);
+
+		if (length > 0.0f)
+		{
+			newDir.x /= length;
+			newDir.y /= length;
+			newDir.z /= length;
+		}
+
+		m_pEntity->transform.dir = newDir;
+
+		if (m_pEntity->transform.pos.y <= -1.0f)
+		{
+			DestroyMissile();
+		}
+	}
+
 }
 
 void Missile::SetPosition(XMFLOAT3 pos)

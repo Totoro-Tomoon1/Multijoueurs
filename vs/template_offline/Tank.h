@@ -13,6 +13,8 @@ class Tank
 
 	cpu_camera* m_pCamera;
 
+	cpu_sprite* m_pSprite;
+
 	// Ressources
 	cpu_mesh m_meshWheels;
 	cpu_mesh m_meshTurret;
@@ -25,9 +27,13 @@ class Tank
 
 	// variables
 	XMFLOAT3 pos;
-	XMFLOAT3 dir;
 
+	int mLife = 50.0f;
+	int mMaxLife = 50.0f;
+
+	float mSpeed = 1.5f;
 	float mAngleLR = 0.0f;
+	float mTankLR = 0.0f;
 	float mAngleUD = 0.0f;
 	float mEcartWT = 0.0f;
 	float mEcartTC = 0.0f;
