@@ -13,8 +13,6 @@ class Tank
 
 	cpu_camera* m_pCamera;
 
-	Missile* m_pMissile;
-
 	// Ressources
 	cpu_mesh m_meshWheels;
 	cpu_mesh m_meshTurret;
@@ -27,6 +25,8 @@ class Tank
 
 	// variables
 	XMFLOAT3 pos;
+	XMFLOAT3 dir;
+
 	float mAngleLR = 0.0f;
 	float mAngleUD = 0.0f;
 	float mEcartWT = 0.0f;
@@ -39,7 +39,6 @@ public:
 	void CreateTank();
 	void DestroyTank();
 
-	void DrawTank();
 
 	void UpdateTank();
 	void RotateTank(float dt);

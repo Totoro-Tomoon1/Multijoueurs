@@ -5,24 +5,11 @@
 
 Tank::Tank()
 {
-	m_pEntityWheels = nullptr;
-	m_pEntityTurret = nullptr;
-	m_pEntityCanon = nullptr;
-	m_pFire = nullptr;
-
-	m_pCamera = cpuEngine.GetCamera();
-}
-
-Tank::~Tank()
-{
-}
-
-void Tank::CreateTank()
-{
 	// material
 	m_materialWheels.color = m_color;
 	m_materialTurret.color = m_color;
 	m_materialCanon.color = m_color;
+
 	// mesh
 	m_meshWheels.CreateRectangle(4.0f, 2.5f, 5.0f, m_color);
 	m_meshTurret.CreateRectangle(2.5f, 2.0f, 2.5f, m_color);
@@ -42,7 +29,17 @@ void Tank::CreateTank()
 	m_pEntityCanon->pMaterial = &m_materialCanon;
 
 	m_pFire = cpuEngine.CreateEntity();
+	m_pFire->pMesh = &App::GetInstance().meshMissile;
 
+	m_pCamera = cpuEngine.GetCamera();
+}
+
+Tank::~Tank()
+{
+}
+
+void Tank::CreateTank()
+{
 	// pos
 	mEcartWT = (m_pEntityWheels->transform.sca.y + m_pEntityTurret->transform.sca.y);
 	mEcartTC = (m_pEntityCanon->transform.sca.z + m_pEntityTurret->transform.sca.z);
@@ -51,7 +48,7 @@ void Tank::CreateTank()
 	m_pEntityCanon->transform.pos.y = m_pEntityTurret->transform.pos.y;
 	m_pEntityCanon->transform.pos.z = m_pEntityTurret->transform.pos.z + mEcartTC;
 	m_pFire->transform.pos = m_pEntityCanon->transform.pos;
-	m_pFire->transform.pos.z += m_pEntityCanon->transform.sca.z;
+	m_pFire->transform.pos.z += m_pEntityCanon->transform.sca.z * 2;
 }
 
 void Tank::DestroyTank()
@@ -106,12 +103,37 @@ void Tank::UpdateTank()
 	if (cpuInput.IsKeyDown(VK_SPACE))
 	{
 		Missile* newMissile = new Missile();
-		newMissile->CreateMissile();
 		newMissile->SetPosition(m_pFire->transform.pos);
+		//setdirection
+
+		XMFLOAT3 dirShoot = m_pEntityCanon->transform.dir;
+
+		newMissile->SetDirectoin(dirShoot);
+
+
+		std::cout << m_pFire->transform.pos.x << " , " << m_pFire->transform.pos.y << " , " << m_pFire->transform.pos.z << std::endl;
+		std::cout << newMissile->GetPositon().x << " , " << newMissile->GetPositon().y << " , " << newMissile->GetPositon().z << std::endl;
+
 	}
+
+	/*if (m_vMissiles.size() > 0)
+	{
+		for (Missile* missile : m_vMissiles)
+		{
+			missile->UpdateMissile();
+
+			if (missile->GetPositon().x >= 800.0f || missile->GetPositon().z >= 800.0f)
+			{
+				m_vMissiles.erase(m_vMissiles.begin());
+				missile->DestroyMissile();
+			}
+		}
+	}*/
 
 	//std::cout << m_pFire->transform.pos.x << " , " << m_pFire->transform.pos.y << " , " << m_pFire->transform.pos.z << std::endl;
 	//std::cout << m_pEntityCanon->transform.pos.x << " , " << m_pEntityCanon->transform.pos.y << " , " << m_pEntityCanon->transform.pos.z << std::endl;
+
+	
 
 	RotateTank(dt);
 }
@@ -122,7 +144,10 @@ void Tank::RotateTank(float dt)
 	{
 		mAngleLR -= 1.f * dt;
 		m_pEntityTurret->transform.AddYPR(-1.f * dt);
-		m_pFire->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_UP, mEcartTC + m_pEntityCanon->transform.sca.z, mAngleLR);
+
+		XMFLOAT3 rotateFire = { pos.x, m_pFire->transform.pos.y, pos.z};
+
+		m_pFire->transform.OrbitAroundAxis(rotateFire, CPU_UP, -(mEcartTC + m_pEntityCanon->transform.sca.z * 2), mAngleLR);
 		m_pEntityCanon->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_UP, -mEcartTC, mAngleLR);
 		m_pEntityCanon->transform.LookAt(m_pFire->transform.pos.x, m_pFire->transform.pos.y, m_pFire->transform.pos.z);
 
@@ -132,12 +157,23 @@ void Tank::RotateTank(float dt)
 
 		m_pCamera->transform.OrbitAroundAxis(centerRotat, CPU_UP, 13.f, mAngleLR);
 		m_pCamera->transform.LookAt(m_pEntityTurret->transform.pos.x, m_pEntityTurret->transform.pos.y, m_pEntityTurret->transform.pos.z);
+
+		/*if (m_vMissiles.size() > 0)
+		{
+			for (Missile* missile : m_vMissiles)
+			{
+ 				missile->SetDirectoin(missile->GetDirection().x - mAngleLR, missile->GetDirection().y, missile->GetDirection().z - mAngleLR);
+			}
+		}*/
 	}
 	if (cpuInput.IsKey(VK_RIGHT))
 	{
 		mAngleLR += 1.f * dt;
 		m_pEntityTurret->transform.AddYPR(1.f * dt);
-		m_pFire->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_UP, mEcartTC + m_pEntityCanon->transform.sca.z, mAngleLR);
+
+		XMFLOAT3 rotateFire = { pos.x, m_pFire->transform.pos.y, pos.z };
+
+		m_pFire->transform.OrbitAroundAxis(rotateFire, CPU_UP, -(mEcartTC + m_pEntityCanon->transform.sca.z * 2), mAngleLR);
 		m_pEntityCanon->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_UP, -mEcartTC, mAngleLR);
 		m_pEntityCanon->transform.LookAt(m_pFire->transform.pos.x, m_pFire->transform.pos.y, m_pFire->transform.pos.z);
 
@@ -155,10 +191,10 @@ void Tank::RotateTank(float dt)
 			mAngleUD = -XM_PI / 3;
 		else
 		{
-			m_pEntityCanon->transform.AddXPR(-1.f * dt);
-			m_pEntityCanon->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_RIGHT, mEcartTC, mAngleUD);
+			//m_pEntityCanon->transform.AddYPR(0.0f, -1.f * dt);
+			//m_pEntityCanon->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_RIGHT, mEcartTC, mAngleUD);
 			m_pEntityCanon->transform.LookAt(m_pFire->transform.pos.x, m_pFire->transform.pos.y, m_pFire->transform.pos.z);
-			m_pFire->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_RIGHT, mEcartTC + m_pEntityCanon->transform.sca.z, mAngleUD);
+			m_pFire->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, m_pEntityTurret->transform.right, mEcartTC + m_pEntityCanon->transform.sca.z * 2, mAngleUD);
 		}
 	}
 	if (cpuInput.IsKey(VK_DOWN))
@@ -168,10 +204,10 @@ void Tank::RotateTank(float dt)
 			mAngleUD = 0;
 		else
 		{
-			m_pEntityCanon->transform.AddXPR(1.f * dt);
-			m_pEntityCanon->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_RIGHT, mEcartTC, mAngleUD);
+			//m_pEntityCanon->transform.AddYPR(0.0f, 1.f * dt);
+			//m_pEntityCanon->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_RIGHT, mEcartTC, mAngleUD);
 			m_pEntityCanon->transform.LookAt(m_pFire->transform.pos.x, m_pFire->transform.pos.y, m_pFire->transform.pos.z);
-			m_pFire->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, CPU_RIGHT, mEcartTC + m_pEntityCanon->transform.sca.z, mAngleUD);
+			m_pFire->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, m_pEntityTurret->transform.right, mEcartTC + m_pEntityCanon->transform.sca.z * 2, mAngleUD);
 		}
 	}
 }

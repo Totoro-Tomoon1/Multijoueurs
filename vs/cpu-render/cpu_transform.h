@@ -41,7 +41,6 @@ public:
 	void SetRotation(cpu_transform& transform);
 	void SetYPR(float yaw, float pitch = 0.0f, float roll = 0.0f);
 	void AddYPR(float yaw, float pitch = 0.0f, float roll = 0.0f);
-	void AddXPR(float yaw, float pitch = 0.0f, float roll = 0.0f);
 	void LookAt(float x, float y, float z);
 	void LookTo(float ndx, float ndy, float ndz);
 	void LookTo(XMFLOAT3& ndir);
