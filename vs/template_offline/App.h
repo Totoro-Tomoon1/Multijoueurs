@@ -18,15 +18,15 @@ public:
 
 	cpu_mesh meshMissile;
 
-	//UI
-	cpu_texture m_texture;
 
 private:
 	inline static App* s_pApp = nullptr;
 
 	// Ressources
-	cpu_mesh m_mesh;
-	cpu_material m_material;
+	cpu_mesh m_meshObstacle;
+	cpu_material m_materialObstacle;
+	cpu_mesh m_meshMap;
+	cpu_material m_materialMap;
 
 
 	// 3D
@@ -34,4 +34,5 @@ private:
 	float mAngle = 0.f;
 
 	cpu_entity* m_pBloc;
+	cpu_entity* m_pMap;
 };

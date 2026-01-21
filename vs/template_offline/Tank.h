@@ -13,8 +13,6 @@ class Tank
 
 	cpu_camera* m_pCamera;
 
-	cpu_sprite* m_pSprite;
-
 	// Ressources
 	cpu_mesh m_meshWheels;
 	cpu_mesh m_meshTurret;

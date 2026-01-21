@@ -17,13 +17,6 @@ Tank::Tank()
 	m_meshTurret.CreateRectangle(2.5f, 2.0f, 2.5f, m_color);
 	m_meshCanon.CreateRectangle(0.5f, 0.5f, 4.0f, m_color);
 
-	// UI
-	m_pSprite = cpuEngine.CreateSprite();
-	m_pSprite->pTexture = &App::GetInstance().m_texture;
-	m_pSprite->CenterAnchor();
-	m_pSprite->x = cpuWindow.GetHeight() / 2;
-	m_pSprite->y = cpuWindow.GetWidth() / 2;
-
 	// init
 	m_pEntityWheels = cpuEngine.CreateEntity();
 	m_pEntityWheels->pMesh = &m_meshWheels;
