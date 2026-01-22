@@ -9,7 +9,7 @@ class Missile
 	cpu_fsm<Missile>* m_pFSM;
 
 
-	float speed = 75.0f;
+	float speed = 95.0f;
 
 public:
 	Missile();
@@ -23,8 +23,6 @@ public:
 	XMFLOAT3 GetPositon();
 	void SetDirectoin(XMFLOAT3 dir);
 	XMFLOAT3 GetDirection();
-
-
 };
 
 struct StateMissileGlobal

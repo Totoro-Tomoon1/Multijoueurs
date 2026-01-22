@@ -9,8 +9,6 @@ class Tank
 	cpu_entity* m_pEntityCanon;
 	cpu_entity* m_pFire;
 
-	std::vector<cpu_entity*> m_pEntitys;
-
 	cpu_camera* m_pCamera;
 
 	// Ressources
@@ -29,7 +27,7 @@ class Tank
 	int mLife = 50.0f;
 	int mMaxLife = 50.0f;
 
-	float mSpeed = 1.5f;
+	float mSpeed = 10.0f;
 	float mAngleLR = 0.0f;
 	float mTankLR = 0.0f;
 	float mAngleUD = 0.0f;
@@ -47,7 +45,8 @@ public:
 	void UpdateTank();
 	void RotateTank(float dt);
 
-	std::vector<cpu_entity*> GetEntitys() { return m_pEntitys; }
+	void TakeDamage();
+
 	XMFLOAT3* GetPos() { return &m_pEntityTurret->transform.pos; }
 	XMFLOAT3* GetCanon() { return &m_pEntityCanon->transform.pos; }
 };

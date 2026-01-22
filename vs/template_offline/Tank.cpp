@@ -31,7 +31,7 @@ Tank::Tank()
 	m_pEntityCanon->pMaterial = &m_materialCanon;
 
 	m_pFire = cpuEngine.CreateEntity();
-	m_pFire->pMesh = &App::GetInstance().meshMissile;
+	//m_pFire->pMesh = &App::GetInstance().meshMissile;
 
 	m_pCamera = cpuEngine.GetCamera();
 }
@@ -46,6 +46,7 @@ void Tank::CreateTank()
 	mEcartWT = (m_pEntityWheels->transform.sca.y + m_pEntityTurret->transform.sca.y);
 	mEcartTC = (m_pEntityCanon->transform.sca.z + m_pEntityTurret->transform.sca.z);
 
+	m_pEntityWheels->transform.pos.y = 2.5f;
 	m_pEntityTurret->transform.pos.y = m_pEntityWheels->transform.pos.y + mEcartWT;
 	m_pEntityCanon->transform.pos.y = m_pEntityTurret->transform.pos.y;
 	m_pEntityCanon->transform.pos.z = m_pEntityTurret->transform.pos.z + mEcartTC;
@@ -170,4 +171,9 @@ void Tank::RotateTank(float dt)
 			m_pFire->transform.OrbitAroundAxis(m_pEntityTurret->transform.pos, m_pEntityTurret->transform.right, mEcartTC + m_pEntityCanon->transform.sca.z * 2, mAngleUD);
 		}
 	}
+}
+
+void Tank::TakeDamage()
+{
+	mLife -= 1;
 }

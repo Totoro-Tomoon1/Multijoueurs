@@ -22,19 +22,20 @@ void App::OnStart()
 	// YOUR CODE HERE
 	
 	m_meshObstacle.CreateCube(5.f);
-	m_materialObstacle.color = cpu::ToColor(255, 255, 255);
+	m_materialObstacle.color = cpu::ToColor(128, 128, 128);
 	m_pBloc = cpuEngine.CreateEntity();
 	m_pBloc->pMesh = &m_meshObstacle;
 	m_pBloc->pMaterial = &m_materialObstacle;
-	m_pBloc->transform.pos = { 10.f, 0.f, 50.f };
+	m_pBloc->transform.pos = { 10.f, 5.0f, 50.f};
 
 	// Map
-	m_meshMap.CreatePlane(50.0f, 50.0f, cpu::ToColor(0, 0, 0));
-	m_materialMap.color = cpu::ToColor(0, 0, 0);
+	m_meshMap.CreatePlane(100.0f, 100.0f, cpu::ToColor(128, 200, 128));
+	m_materialMap.color = cpu::ToColor(255, 255, 255);
 	m_pMap = cpuEngine.CreateEntity();
 	m_pMap->pMesh = &m_meshMap;
 	m_pMap->pMaterial = &m_materialMap;
-	m_pMap->transform.pos = { 0.0f, 0.0f, 0.0f };
+	m_pMap->transform.pos = { 50.0f, 0.0f, 50.0f };
+	m_pMap->transform.AddYPR(0.0f, XM_PI / 2);
 
 
 	// 3D
