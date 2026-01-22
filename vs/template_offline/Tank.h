@@ -4,12 +4,12 @@
 
 class Tank
 {
-	cpu_entity* m_pEntityWheels;
-	cpu_entity* m_pEntityTurret;
-	cpu_entity* m_pEntityCanon;
-	cpu_entity* m_pFire;
+	cpu_entity* m_pEntityWheels = nullptr;
+	cpu_entity* m_pEntityTurret = nullptr;
+	cpu_entity* m_pEntityCanon = nullptr;
+	cpu_entity* m_pFire = nullptr;
 
-	cpu_camera* m_pCamera;
+	cpu_camera* m_pCamera = nullptr;
 
 	// Ressources
 	cpu_mesh m_meshWheels;
@@ -27,7 +27,7 @@ class Tank
 	int mLife = 50.0f;
 	int mMaxLife = 50.0f;
 
-	float mSpeed = 10.0f;
+	float mSpeed = 50.0f;
 	float mAngleLR = 0.0f;
 	float mTankLR = 0.0f;
 	float mAngleUD = 0.0f;

@@ -33,7 +33,10 @@ private:
 	Tank* pTank;
 	float mAngle = 0.f;
 
+	// Map
 	cpu_entity* m_pBloc;
+	
+	float size = 100.0f;
 	cpu_entity* m_pMap1;
 	cpu_entity* m_pMap2;
 	cpu_entity* m_pMap3;
