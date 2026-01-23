@@ -9,6 +9,8 @@ class Tank
 	cpu_entity* m_pEntityCanon = nullptr;
 	cpu_entity* m_pFire = nullptr;
 
+	cpu_particle_emitter* m_pEmitter;
+
 	cpu_camera* m_pCamera = nullptr;
 
 	// Ressources
@@ -50,6 +52,8 @@ public:
 	void RotateTank(float dt);
 
 	void TakeDamage();
+	bool IsDead();
+
 	bool IsIn(XMFLOAT3 pos);
 	void Shooting(float dt);
 

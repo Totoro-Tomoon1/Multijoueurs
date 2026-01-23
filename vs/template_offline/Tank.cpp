@@ -7,17 +7,17 @@ using namespace Utils;
 
 Tank::Tank()
 {
-	// material
+	// Material
 	m_materialWheels.color = m_color;
 	m_materialTurret.color = m_color;
 	m_materialCanon.color = m_color;
 
-	// mesh
+	// Mesh
 	m_meshWheels.CreateRectangle(4.0f, 2.5f, 5.0f, m_color);
 	m_meshTurret.CreateRectangle(2.5f, 2.0f, 2.5f, m_color);
 	m_meshCanon.CreateRectangle(0.5f, 0.5f, 4.0f, m_color);
 
-	// init
+	// Init
 	m_pEntityWheels = cpuEngine.CreateEntity();
 	m_pEntityWheels->pMesh = &m_meshWheels;
 	m_pEntityWheels->pMaterial = &m_materialWheels;
@@ -31,8 +31,16 @@ Tank::Tank()
 	m_pEntityCanon->pMaterial = &m_materialCanon;
 
 	m_pFire = cpuEngine.CreateEntity();
-	//m_pFire->pMesh = &App::GetInstance().meshMissile;
 
+	// Particle
+	cpuEngine.GetParticleData()->Create(100);
+	cpuEngine.GetParticlePhysics()->gy = -0.5f;
+	m_pEmitter = cpuEngine.CreateParticleEmitter();
+	m_pEmitter->density = 3000.0f;
+	m_pEmitter->colorMin = cpu::ToColor(255, 0, 0);
+	m_pEmitter->colorMax = cpu::ToColor(255, 128, 0);
+
+	// Camera
 	m_pCamera = cpuEngine.GetCamera();
 }
 
@@ -49,6 +57,7 @@ void Tank::CreateTank()
 	m_pEntityTurret->transform.pos = m_pEntityWheels->transform.pos;
 	m_pEntityCanon->transform.pos = m_pEntityTurret->transform.pos;
 	m_pFire->transform.pos = m_pEntityCanon->transform.pos;
+	m_pEmitter;
 
 	m_pEntityWheels->transform.pos.y = 2.5f;
 	m_pEntityTurret->transform.pos.y = m_pEntityWheels->transform.pos.y + mEcartWT;
@@ -72,7 +81,7 @@ void Tank::UpdateTank()
 
 	posTurret = m_pEntityTurret->transform.pos;
 
-	mShootProgress += dt;
+	mShootProgress -= dt;
 
 	// Input
 	if (cpuInput.IsKey('Q'))
@@ -197,6 +206,14 @@ void Tank::TakeDamage()
 	mLife -= 1;
 }
 
+bool Tank::IsDead()
+{
+	if (mLife == 0)
+		return true;
+
+	return false;
+}
+
 bool Tank::IsIn(XMFLOAT3 pos)
 {
 	if (pos.x < -300.f)
@@ -213,9 +230,9 @@ bool Tank::IsIn(XMFLOAT3 pos)
 
 void Tank::Shooting(float dt)
 {
-	if (mShootProgress >= mShootTime)
+	if (mShootProgress <= 0.0f)
 	{
-		mShootProgress = 0.0f;
+		mShootProgress = mShootTime;
 
 		Missile* newMissile = new Missile();
 		newMissile->SetPosition(m_pFire->transform.pos);
