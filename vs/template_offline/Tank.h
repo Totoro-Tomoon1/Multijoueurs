@@ -22,17 +22,22 @@ class Tank
 	XMFLOAT3 m_color = cpu::ToColor(200, 50, 50);	// mettre en aleatoire et garder pour le respawn sur un .txt
 
 	// variables
-	XMFLOAT3 pos;
+	XMFLOAT3 posTurret;
 
 	int mLife = 50.0f;
 	int mMaxLife = 50.0f;
 
-	float mSpeed = 50.0f;
+	float mSpeed = 10.0f;
+
 	float mAngleLR = 0.0f;
 	float mTankLR = 0.0f;
 	float mAngleUD = 0.0f;
+
 	float mEcartWT = 0.0f;
 	float mEcartTC = 0.0f;
+
+	float mShootTime = 1.0f;
+	float mShootProgress = mShootTime;
 
 public:
 	Tank();
@@ -41,11 +46,12 @@ public:
 	void CreateTank();
 	void DestroyTank();
 
-
 	void UpdateTank();
 	void RotateTank(float dt);
 
 	void TakeDamage();
+	bool IsIn(XMFLOAT3 pos);
+	void Shooting(float dt);
 
 	XMFLOAT3* GetPos() { return &m_pEntityTurret->transform.pos; }
 	XMFLOAT3* GetCanon() { return &m_pEntityCanon->transform.pos; }
