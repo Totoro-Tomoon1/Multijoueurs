@@ -67,4 +67,5 @@ void App::MyPixelShader(cpu_ps_io& io)
 
 void App::Connect(const char* data)
 {
+	
 }
