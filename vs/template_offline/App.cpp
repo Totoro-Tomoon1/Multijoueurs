@@ -32,8 +32,8 @@ void App::OnStart()
 	m_meshMap.CreatePlane(mSize, mSize, m_colorMap);
 	m_materialMap.color = m_colorMap;
 
-	int width = 20;
-	int length = 20;
+	int width = 15;
+	int length = 15;
 
 	for (int i = -width; i < width; i++)
 	{

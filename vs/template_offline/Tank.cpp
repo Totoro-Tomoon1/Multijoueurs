@@ -84,7 +84,7 @@ void Tank::UpdateTank()
 	mShootProgress -= dt;
 
 	// Input
-	if (cpuInput.IsKey('Q'))
+	if (cpuInput.IsKey('Q') || cpuInput.IsKey('A'))
 	{
 		m_pEntityWheels->transform.AddYPR(-dt);
 
@@ -106,14 +106,9 @@ void Tank::UpdateTank()
 		}
 		else
 		{
-			m_pEntityWheels->transform.pos += m_pEntityWheels->transform.dir * dt;
-			m_pEntityTurret->transform.pos += m_pEntityWheels->transform.dir * dt;
-			m_pEntityCanon->transform.pos += m_pEntityWheels->transform.dir * dt;
-			m_pFire->transform.pos += m_pEntityWheels->transform.dir * dt;
-			m_pCamera->transform.pos += m_pEntityWheels->transform.dir * dt;
 		}
 	}
-	if (cpuInput.IsKey('Z'))
+	if (cpuInput.IsKey('Z') || cpuInput.IsKey('W'))
 	{
 		if (IsIn(m_pEntityWheels->transform.pos))
 		{
@@ -122,14 +117,6 @@ void Tank::UpdateTank()
 			m_pEntityCanon->transform.pos += m_pEntityWheels->transform.dir * dt * mSpeed;
 			m_pFire->transform.pos += m_pEntityWheels->transform.dir * dt * mSpeed;
 			m_pCamera->transform.pos += m_pEntityWheels->transform.dir * dt * mSpeed;
-		}
-		else
-		{
-			m_pEntityWheels->transform.pos -= m_pEntityWheels->transform.dir * dt;
-			m_pEntityTurret->transform.pos -= m_pEntityWheels->transform.dir * dt;
-			m_pEntityCanon->transform.pos -= m_pEntityWheels->transform.dir * dt;
-			m_pFire->transform.pos -= m_pEntityWheels->transform.dir * dt;
-			m_pCamera->transform.pos -= m_pEntityWheels->transform.dir * dt;
 		}
 	}
 
@@ -216,13 +203,20 @@ bool Tank::IsDead()
 
 bool Tank::IsIn(XMFLOAT3 pos)
 {
-	if (pos.x < -300.f)
+	if (pos.x < -250.f)
+	{
+		m_pEntityWheels->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
+		m_pEntityTurret->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
+		m_pEntityCanon->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
+		m_pFire->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
+		m_pCamera->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
 		return false;
-	if (pos.z < -300.f)
+	}
+	if (pos.z < -250.f)
 		return false;
-	if (pos.x > 300.f)
+	if (pos.x > 250.f)
 		return false;
-	if (pos.z > 300.f)
+	if (pos.z > 250.f)
 		return false;
 
 	return true;
