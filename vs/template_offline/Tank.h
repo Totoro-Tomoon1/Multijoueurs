@@ -9,7 +9,8 @@ class Tank
 	cpu_entity* m_pEntityCanon = nullptr;
 	cpu_entity* m_pFire = nullptr;
 
-	cpu_particle_emitter* m_pEmitter;
+	cpu_particle_emitter* m_pEmitter1;
+	cpu_particle_emitter* m_pEmitter2;
 
 	cpu_camera* m_pCamera = nullptr;
 

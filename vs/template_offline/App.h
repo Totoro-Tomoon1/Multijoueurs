@@ -18,6 +18,7 @@ public:
 
 	cpu_mesh meshMissile;
 
+	float mCameraZ;
 
 private:
 	inline static App* s_pApp = nullptr;
