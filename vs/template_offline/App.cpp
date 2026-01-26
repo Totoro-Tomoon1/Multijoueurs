@@ -32,18 +32,18 @@ void App::OnStart()
 	m_meshMap.CreatePlane(mSize, mSize, m_colorMap);
 	m_materialMap.color = m_colorMap;
 
-	int width = 15;
-	int length = 15;
+	int width = 20;
+	int length = 20;
 
-	//for (int i = -width; i < width; i++)
+	for (int i = -width; i < width; i++)
 	{
-		//for (int j = -length; j < length; j++)
+		for (int j = -length; j < length; j++)
 		{
-			//cpu_entity* floor = cpuEngine.CreateEntity();
-			//floor->pMesh = &m_meshMap;
-			//floor->pMaterial = &m_materialMap;
-			//floor->transform.pos = { mSize + (mSize * i), 0.f, mSize + (mSize * j) };
-			//floor->transform.AddYPR(0.f, XM_PI / 2);
+			cpu_entity* floor = cpuEngine.CreateEntity();
+			floor->pMesh = &m_meshMap;
+			floor->pMaterial = &m_materialMap;
+			floor->transform.pos = { mSize + (mSize * i), 0.f, mSize + (mSize * j) };
+			floor->transform.AddYPR(0.f, XM_PI / 2);
 		}
 	}
 

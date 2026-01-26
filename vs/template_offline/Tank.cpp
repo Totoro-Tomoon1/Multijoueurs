@@ -32,18 +32,22 @@ Tank::Tank()
 
 	m_pFire = cpuEngine.CreateEntity();
 
+	m_pChains1 = cpuEngine.CreateEntity();
+	m_pChains1->pMesh = &App::GetInstance().meshMissile;
+	m_pChains2 = cpuEngine.CreateEntity();
+	m_pChains2->pMesh = &App::GetInstance().meshMissile;
+
 	// Particle
-	cpuEngine.GetParticleData()->Create(200);
+	cpuEngine.GetParticleData()->Create(100);
 	cpuEngine.GetParticlePhysics()->gy = -0.5f;
 	m_pEmitter1 = cpuEngine.CreateParticleEmitter();
 	m_pEmitter1->density = 3000.0f;
-	m_pEmitter1->colorMin = cpu::ToColor(255, 0, 0);
-	m_pEmitter1->colorMax = cpu::ToColor(255, 128, 0);
-
+	m_pEmitter1->colorMin = cpu::ToColor(0, 0, 0);
+	m_pEmitter1->colorMax = cpu::ToColor(0, 0, 0);
 	m_pEmitter2 = cpuEngine.CreateParticleEmitter();
 	m_pEmitter2->density = 3000.0f;
-	m_pEmitter2->colorMin = cpu::ToColor(255, 0, 0);
-	m_pEmitter2->colorMax = cpu::ToColor(255, 128, 0);
+	m_pEmitter2->colorMin = cpu::ToColor(0, 0, 0);
+	m_pEmitter2->colorMax = cpu::ToColor(0, 0, 0);
 
 	// Camera
 	m_pCamera = cpuEngine.GetCamera();
@@ -64,13 +68,15 @@ void Tank::CreateTank()
 	m_pEntityTurret->transform.pos = m_pEntityWheels->transform.pos;
 	m_pEntityCanon->transform.pos = m_pEntityTurret->transform.pos;
 	m_pFire->transform.pos = m_pEntityCanon->transform.pos;
-	m_pEmitter1->pos = { -1.5f, 1.25f, -2.0f };
-	m_pEmitter2->pos = { 1.5f, 1.25f, -2.0f };
+	m_pChains1->transform.pos = { m_pEntityWheels->transform.pos.x - 1.5f, m_pEntityWheels->transform.pos.y - 1.25f, m_pEntityWheels->transform.pos.z - 2.0f };
+	m_pChains2->transform.pos = { m_pEntityWheels->transform.pos.x + 1.5f, m_pEntityWheels->transform.pos.y - 1.25f, m_pEntityWheels->transform.pos.z - 2.0f };
 
 	m_pEntityTurret->transform.pos.y = m_pEntityWheels->transform.pos.y + mEcartWT;
 	m_pEntityCanon->transform.pos.y = m_pEntityTurret->transform.pos.y;
 	m_pEntityCanon->transform.pos.z = m_pEntityTurret->transform.pos.z + mEcartTC;
 	m_pFire->transform.pos.z += m_pEntityCanon->transform.sca.z * 2;
+	m_pEmitter1->pos = m_pChains1->transform.pos;
+	m_pEmitter2->pos = m_pChains2->transform.pos;
 }
 
 void Tank::DestroyTank()
@@ -84,7 +90,7 @@ void Tank::DestroyTank()
 void Tank::UpdateTank()
 {
 	// DeltaTime
-	float dt = cpuTime.delta;
+	dt = cpuTime.delta;
 
 	posTurret = m_pEntityTurret->transform.pos;
 
@@ -93,14 +99,29 @@ void Tank::UpdateTank()
 	// Input
 	if (cpuInput.IsKey('Q') || cpuInput.IsKey('A'))
 	{
-		m_pEntityWheels->transform.AddYPR(-dt);
-		//m_pEmitter1->transform.OrbitAroundAxis(rotateFire, CPU_UP, -(mEcartTC + m_pEntityCanon->transform.sca.z * 2), mAngleLR);
+		mAngleLR -= 1.f * dt;
 
+		m_pEntityWheels->transform.AddYPR(-dt);
+
+		XMFLOAT3 rotateEmitter = { m_pEntityWheels->transform.pos.x, 1.25f, m_pEntityWheels->transform.pos.z };
+
+		m_pChains1->transform.OrbitAroundAxis(rotateEmitter, CPU_UP, 2.5f, mAngleLR);
+		m_pChains2->transform.OrbitAroundAxis(rotateEmitter, CPU_UP, 2.5f, mAngleLR);
+		m_pEmitter1->pos = m_pChains1->transform.pos;
+		m_pEmitter2->pos = m_pChains1->transform.pos;
 	}
 	if (cpuInput.IsKey('D'))
 	{
+		mAngleLR += 1.f * dt;
+
 		m_pEntityWheels->transform.AddYPR(dt);
 
+		XMFLOAT3 rotateEmitter = { m_pEntityWheels->transform.pos.x, 1.25f, m_pEntityWheels->transform.pos.z };
+
+		m_pChains1->transform.OrbitAroundAxis(rotateEmitter, CPU_UP, 2.5f, mAngleLR);
+		m_pChains2->transform.OrbitAroundAxis(rotateEmitter, CPU_UP, 2.5f, mAngleLR);
+		m_pEmitter1->pos = m_pChains1->transform.pos;
+		m_pEmitter2->pos = m_pChains1->transform.pos;
 	}
 	if (cpuInput.IsKey('S'))
 	{
@@ -110,12 +131,11 @@ void Tank::UpdateTank()
 			m_pEntityTurret->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
 			m_pEntityCanon->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
 			m_pFire->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
+			m_pChains1->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
+			m_pChains2->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
 			m_pEmitter1->pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
 			m_pEmitter2->pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
 			m_pCamera->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
-		}
-		else
-		{
 		}
 	}
 	if (cpuInput.IsKey('Z') || cpuInput.IsKey('W'))
@@ -126,6 +146,8 @@ void Tank::UpdateTank()
 			m_pEntityTurret->transform.pos += m_pEntityWheels->transform.dir * dt * mSpeed;
 			m_pEntityCanon->transform.pos += m_pEntityWheels->transform.dir * dt * mSpeed;
 			m_pFire->transform.pos += m_pEntityWheels->transform.dir * dt * mSpeed;
+			m_pChains1->transform.pos += m_pEntityWheels->transform.dir * dt * mSpeed;
+			m_pChains2->transform.pos += m_pEntityWheels->transform.dir * dt * mSpeed;
 			m_pEmitter1->pos += m_pEntityWheels->transform.dir * dt * mSpeed;
 			m_pEmitter2->pos += m_pEntityWheels->transform.dir * dt * mSpeed;
 			m_pCamera->transform.pos += m_pEntityWheels->transform.dir * dt * mSpeed;
@@ -217,19 +239,28 @@ bool Tank::IsIn(XMFLOAT3 pos)
 {
 	if (pos.x < -250.f)
 	{
-		//m_pEntityWheels->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
-		//m_pEntityTurret->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
-		//m_pEntityCanon->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
-		//m_pFire->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
-		//m_pCamera->transform.pos -= m_pEntityWheels->transform.dir * dt * mSpeed;
+		m_pEntityWheels->transform.pos.x = -240.0f;
+		ResetPos();
 		return false;
 	}
 	if (pos.z < -250.f)
+	{
+		m_pEntityWheels->transform.pos.z = -240.0f;
+		ResetPos();
 		return false;
+	}
 	if (pos.x > 250.f)
+	{
+		m_pEntityWheels->transform.pos.x = 240.0f;
+		ResetPos();
 		return false;
+	}
 	if (pos.z > 250.f)
+	{
+		m_pEntityWheels->transform.pos.z = 240.0f;
+		ResetPos();
 		return false;
+	}
 
 	return true;
 }
@@ -248,4 +279,21 @@ void Tank::Shooting(float dt)
 
 		newMissile->SetDirectoin(dirShoot);
 	}
+}
+
+void Tank::ResetPos()
+{
+	m_pEntityTurret->transform.pos = m_pEntityWheels->transform.pos;
+	m_pEntityCanon->transform.pos = m_pEntityTurret->transform.pos;
+	m_pFire->transform.pos = m_pEntityCanon->transform.pos;
+	m_pEmitter1->pos = m_pEntityWheels->transform.pos;
+	m_pCamera->transform.pos = m_pEntityTurret->transform.pos;
+
+	m_pEntityTurret->transform.pos.y = m_pEntityWheels->transform.pos.y + mEcartWT;
+	m_pEntityCanon->transform.pos.y = m_pEntityTurret->transform.pos.y;
+	m_pEntityCanon->transform.pos.z = m_pEntityTurret->transform.pos.z + mEcartTC;
+	m_pFire->transform.pos.z += m_pEntityCanon->transform.sca.z * 2;
+	m_pEmitter1->pos += { -1.5f, -1.25f, -2.0f };
+	m_pCamera->transform.pos += { 0.0f, 5.0f, App::GetInstance().mCameraZ };
+	m_pCamera->transform.LookAt(m_pEntityTurret->transform.pos.x, m_pEntityTurret->transform.pos.y + 5.0f, m_pEntityTurret->transform.pos.z);
 }

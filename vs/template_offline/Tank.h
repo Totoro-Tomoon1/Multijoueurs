@@ -9,6 +9,8 @@ class Tank
 	cpu_entity* m_pEntityCanon = nullptr;
 	cpu_entity* m_pFire = nullptr;
 
+	cpu_entity* m_pChains1;
+	cpu_entity* m_pChains2;
 	cpu_particle_emitter* m_pEmitter1;
 	cpu_particle_emitter* m_pEmitter2;
 
@@ -26,6 +28,8 @@ class Tank
 
 	// variables
 	XMFLOAT3 posTurret;
+
+	float dt;
 
 	int mLife = 50.0f;
 	int mMaxLife = 50.0f;
@@ -57,6 +61,8 @@ public:
 
 	bool IsIn(XMFLOAT3 pos);
 	void Shooting(float dt);
+
+	void ResetPos();
 
 	XMFLOAT3* GetPos() { return &m_pEntityTurret->transform.pos; }
 	XMFLOAT3* GetCanon() { return &m_pEntityCanon->transform.pos; }
