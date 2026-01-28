@@ -283,11 +283,11 @@ void Tank::Shooting(float dt)
 
 void Tank::ResetPos()
 {
-	m_pEntityTurret->transform.pos = m_pEntityWheels->transform.pos;
-	m_pEntityCanon->transform.pos = m_pEntityTurret->transform.pos;
-	m_pFire->transform.pos = m_pEntityCanon->transform.pos;
-	m_pEmitter1->pos = m_pEntityWheels->transform.pos;
-	m_pCamera->transform.pos = m_pEntityTurret->transform.pos;
+	m_pEntityTurret->transform.pos = m_pEntityWheels->transform.pos + m_pEntityWheels->transform.dir;
+	m_pEntityCanon->transform.pos = m_pEntityTurret->transform.pos + m_pEntityWheels->transform.dir;
+	m_pFire->transform.pos = m_pEntityCanon->transform.pos + m_pEntityWheels->transform.dir;
+	m_pEmitter1->pos = m_pEntityWheels->transform.pos + m_pEntityWheels->transform.dir;
+	m_pCamera->transform.pos = m_pEntityTurret->transform.pos + m_pEntityWheels->transform.dir;
 
 	m_pEntityTurret->transform.pos.y = m_pEntityWheels->transform.pos.y + mEcartWT;
 	m_pEntityCanon->transform.pos.y = m_pEntityTurret->transform.pos.y;
